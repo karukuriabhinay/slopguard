@@ -1,0 +1,51 @@
+name: "slopguard"
+description: "Catch AI-generated code slop, weakened tests, placeholder stubs, and risky diffs in pull requests."
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  base:
+    description: "Base git ref to diff against (e.g. origin/main)."
+    required: false
+    default: "origin/main"
+  fail-on:
+    description: "Minimum severity that fails the check (low, medium, high, critical)."
+    required: false
+    default: "high"
+  max-score:
+    description: "Maximum allowed risk score (0-100)."
+    required: false
+    default: ""
+  ignore:
+    description: "Comma-separated rule IDs to ignore."
+    required: false
+    default: ""
+  format:
+    description: "Output format (text, json, markdown)."
+    required: false
+    default: "markdown"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install slopguard
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+
+    - name: Run slopguard
+      shell: bash
+      run: |
+        ARGS=(--base "${{ inputs.base }}" --format "${{ inputs.format }}" --fail-on "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.max-score }}" ]; then
+          ARGS+=(--max-score "${{ inputs.max-score }}")
+        fi
+        if [ -n "${{ inputs.ignore }}" ]; then
+          ARGS+=(--ignore "${{ inputs.ignore }}")
+        fi
+        slopguard "${ARGS[@]}"

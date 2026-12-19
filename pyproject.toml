@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slopguard"
+version = "0.1.0"
+description = "Zero-dependency guard that catches AI-generated code slop, weakened tests, placeholder stubs, and risky diffs before you merge."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["ai", "codex", "llm", "git", "diff", "code-review", "ci", "security", "testing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/karukuriabhinay/slopguard"
+Repository = "https://github.com/karukuriabhinay/slopguard"
+Issues = "https://github.com/karukuriabhinay/slopguard/issues"
+
+[project.scripts]
+slopguard = "slopguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["slopguard*"]
