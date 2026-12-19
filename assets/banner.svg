@@ -19,10 +19,9 @@
   <rect x="1.5" y="1.5" width="1197" height="317" rx="18.5" fill="none" stroke="#334155" stroke-opacity="0.55" stroke-width="2"/>
 
   <!-- Subtle grid dots -->
-  <g fill="#475569" opacity="0.22">
-    <circle cx="920" cy="56" r="2"/><circle cx="960" cy="56" r="2"/><circle cx="1000" cy="56" r="2"/><circle cx="1040" cy="56" r="2"/><circle cx="1080" cy="56" r="2"/><circle cx="1120" cy="56" r="2"/>
-    <circle cx="920" cy="96" r="2"/><circle cx="960" cy="96" r="2"/><circle cx="1000" cy="96" r="2"/><circle cx="1040" cy="96" r="2"/><circle cx="1080" cy="96" r="2"/><circle cx="1120" cy="96" r="2"/>
-    <circle cx="920" cy="136" r="2"/><circle cx="960" cy="136" r="2"/><circle cx="1000" cy="136" r="2"/><circle cx="1040" cy="136" r="2"/><circle cx="1080" cy="136" r="2"/><circle cx="1120" cy="136" r="2"/>
+  <g fill="#475569" opacity="0.18">
+    <circle cx="920" cy="240" r="2"/><circle cx="960" cy="240" r="2"/><circle cx="1000" cy="240" r="2"/><circle cx="1040" cy="240" r="2"/><circle cx="1080" cy="240" r="2"/><circle cx="1120" cy="240" r="2"/>
+    <circle cx="920" cy="272" r="2"/><circle cx="960" cy="272" r="2"/><circle cx="1000" cy="272" r="2"/><circle cx="1040" cy="272" r="2"/><circle cx="1080" cy="272" r="2"/><circle cx="1120" cy="272" r="2"/>
   </g>
 
   <!-- Shield icon -->
@@ -31,33 +30,35 @@
     <path d="M36 74 L51 89 L82 54" fill="none" stroke="#fdba74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
-  <!-- Title & tagline -->
-  <text x="224" y="148" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">slopguard</text>
-  <rect x="224" y="168" width="136" height="5" rx="2.5" fill="url(#accent)"/>
-  <text x="224" y="210" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="500">Catch AI-generated code slop, weakened tests, and risky diffs before you merge.</text>
+  <!-- Title & tagline (left column, plenty of clearance from terminal card) -->
+  <text x="224" y="138" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">slopguard</text>
+  <rect x="224" y="158" width="136" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="224" y="198" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Catch AI-generated code slop, weakened tests,</text>
+  <text x="224" y="226" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">and risky diffs before you merge.</text>
 
   <!-- Feature pills -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600">
-    <rect x="224" y="238" width="138" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
-    <text x="293" y="259" text-anchor="middle" fill="#e2e8f0">0 dependencies</text>
+    <rect x="224" y="252" width="138" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
+    <text x="293" y="273" text-anchor="middle" fill="#e2e8f0">0 dependencies</text>
 
-    <rect x="374" y="238" width="130" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
-    <text x="439" y="259" text-anchor="middle" fill="#e2e8f0">SARIF 2.1.0</text>
+    <rect x="374" y="252" width="130" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
+    <text x="439" y="273" text-anchor="middle" fill="#e2e8f0">SARIF 2.1.0</text>
 
-    <rect x="516" y="238" width="128" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
-    <text x="580" y="259" text-anchor="middle" fill="#e2e8f0">pre-commit</text>
+    <rect x="516" y="252" width="128" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
+    <text x="580" y="273" text-anchor="middle" fill="#e2e8f0">pre-commit</text>
 
-    <rect x="656" y="238" width="144" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
-    <text x="728" y="259" text-anchor="middle" fill="#fdba74">GitHub Action</text>
+    <rect x="656" y="252" width="144" height="32" rx="16" fill="#1e293b" stroke="#475569"/>
+    <text x="728" y="273" text-anchor="middle" fill="#fdba74">GitHub Action</text>
   </g>
 
-  <!-- Terminal preview card -->
-  <g transform="translate(838, 178)">
-    <rect width="302" height="96" rx="12" fill="#020617" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="18" cy="18" r="4.5" fill="#ef4444"/>
-    <circle cx="34" cy="18" r="4.5" fill="#f59e0b"/>
-    <circle cx="50" cy="18" r="4.5" fill="#22c55e"/>
-    <text x="16" y="47" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">$ slopguard --staged</text>
-    <text x="16" y="72" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">Risk: [##########--] 80/100</text>
+  <!-- Terminal preview card (top-right, clear of subtitle and pills) -->
+  <g transform="translate(838, 72)">
+    <rect width="302" height="122" rx="12" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="18" cy="20" r="4.5" fill="#ef4444"/>
+    <circle cx="34" cy="20" r="4.5" fill="#f59e0b"/>
+    <circle cx="50" cy="20" r="4.5" fill="#22c55e"/>
+    <text x="16" y="52" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">$ slopguard --staged</text>
+    <text x="16" y="78" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">Risk: [##########--] 80/100</text>
+    <text x="16" y="102" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">[HIGH] 5 findings  (exit 1)</text>
   </g>
 </svg>
