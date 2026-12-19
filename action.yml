@@ -21,8 +21,12 @@ inputs:
     description: "Comma-separated rule IDs to ignore."
     required: false
     default: ""
+  ignore-paths:
+    description: "Comma-separated glob patterns of file paths to skip."
+    required: false
+    default: ""
   format:
-    description: "Output format (text, json, markdown)."
+    description: "Output format (text, json, markdown, sarif)."
     required: false
     default: "markdown"
 
@@ -47,5 +51,8 @@ runs:
         fi
         if [ -n "${{ inputs.ignore }}" ]; then
           ARGS+=(--ignore "${{ inputs.ignore }}")
+        fi
+        if [ -n "${{ inputs.ignore-paths }}" ]; then
+          ARGS+=(--ignore-paths "${{ inputs.ignore-paths }}")
         fi
         slopguard "${ARGS[@]}"

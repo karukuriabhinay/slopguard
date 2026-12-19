@@ -79,10 +79,16 @@ def parse_unified_diff(diff_text: str) -> list[FileDiff]:
             continue
 
         if raw.startswith("+") and not raw.startswith("+++"):
-            current.added.append(DiffLine(line_no=new_line, content=raw[1:]))
+            content = raw[1:]
+            if new_line == 1:
+                content = content.lstrip("\ufeff")
+            current.added.append(DiffLine(line_no=new_line, content=content))
             new_line += 1
         elif raw.startswith("-") and not raw.startswith("---"):
-            current.removed.append(DiffLine(line_no=old_line, content=raw[1:]))
+            content = raw[1:]
+            if old_line == 1:
+                content = content.lstrip("\ufeff")
+            current.removed.append(DiffLine(line_no=old_line, content=content))
             old_line += 1
         elif raw.startswith(" "):
             old_line += 1

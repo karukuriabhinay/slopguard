@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import re
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
@@ -86,6 +87,39 @@ _DEBUG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("console.log()", re.compile(r"\bconsole\.log\s*\(")),
 )
 
+_SWALLOWED_EXC_RE = re.compile(
+    r"(?:"
+    r"^\s*except\s*:\s*(?:#.*)?$|"
+    r"^\s*except\s+(?:Base)?Exception(?:\s+as\s+\w+)?\s*:\s*pass\s*$|"
+    r"\bcatch\s*(?:\([^)]*\))?\s*\{\s*\}"
+    r")"
+)
+
+_SUPPRESSION_RE = re.compile(
+    r"(?:"
+    r"#\s*type:\s*ignore\s*(?!\[)(?=$|#)|"
+    r"#\s*noqa\s*(?!:)(?=$|#)|"
+    r"//\s*@ts-(?:ignore|nocheck)\b|"
+    r"//\s*eslint-disable(?:-next-line)?\s*(?=$|//)"
+    r")"
+)
+
+RULE_DESCRIPTIONS: dict[str, str] = {
+    "secret-leak": "Potential hardcoded API key or credential detected (always masked).",
+    "placeholder-comment": "Lazy LLM truncation comment indicating dropped existing code.",
+    "test-deleted": "Test function removed without a matching replacement.",
+    "test-skipped": "Newly skipped or xfailed test weakening CI verification.",
+    "trivially-true-assert": "Trivially true assertion weakening test coverage.",
+    "unsafe-pattern": "Unsafe shortcut pattern such as eval/exec, shell=True, or verify=False.",
+    "swallowed-exception": "Bare except or empty catch block silently swallowing errors.",
+    "checker-suppression": "Blanket type-check or linter suppression comment added.",
+    "assertion-removed": "Net drop in assertions inside a test file.",
+    "stub-body": "Unimplemented NotImplementedError stub added.",
+    "mass-deletion": "Large single-file deletion ratio.",
+    "debug-leftover": "Debug breakpoint or console.log left in code.",
+    "todo-added": "New TODO/FIXME/HACK marker introduced.",
+}
+
 
 @dataclass(frozen=True)
 class Finding:
@@ -154,22 +188,33 @@ def _truncate(text: str, limit: int = 88) -> str:
     return cleaned[: limit - 3] + "..."
 
 
+def _is_ignored_path(path: str, patterns: list[str]) -> bool:
+    normalized = path.replace("\\", "/")
+    return any(fnmatch.fnmatch(normalized, pat) for pat in patterns)
+
+
 def analyze_diffs(
     files: list[FileDiff],
     max_file_deletions: int = 120,
     ignore_rules: set[str] | None = None,
+    ignore_paths: list[str] | None = None,
 ) -> ScanResult:
     """Run all slopguard rules across parsed FileDiff entries."""
     ignored = ignore_rules or set()
+    ignored_paths = ignore_paths or []
     findings: list[Finding] = []
     total_added = 0
     total_removed = 0
+    scanned_count = 0
 
     def add(finding: Finding) -> None:
         if finding.rule not in ignored:
             findings.append(finding)
 
     for fd in files:
+        if ignored_paths and _is_ignored_path(fd.path, ignored_paths):
+            continue
+        scanned_count += 1
         total_added += len(fd.added)
         total_removed += len(fd.removed)
 
@@ -260,6 +305,30 @@ def analyze_diffs(
                         )
                     )
 
+            if _SWALLOWED_EXC_RE.search(text):
+                add(
+                    Finding(
+                        rule="swallowed-exception",
+                        severity="medium",
+                        file=fd.path,
+                        line=dl.line_no,
+                        message="Bare `except:` or empty `catch {}` silently swallows errors.",
+                        snippet=_truncate(text),
+                    )
+                )
+
+            if _SUPPRESSION_RE.search(text):
+                add(
+                    Finding(
+                        rule="checker-suppression",
+                        severity="medium",
+                        file=fd.path,
+                        line=dl.line_no,
+                        message="Blanket type/lint suppression added instead of fixing the root cause.",
+                        snippet=_truncate(text),
+                    )
+                )
+
             if fd.is_test_file:
                 if _TEST_SKIP_RE.search(text):
                     add(
@@ -338,7 +407,7 @@ def analyze_diffs(
             )
 
     return ScanResult(
-        files_scanned=len(files),
+        files_scanned=scanned_count,
         lines_added=total_added,
         lines_removed=total_removed,
         findings=findings,

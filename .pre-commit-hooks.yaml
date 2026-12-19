@@ -1,0 +1,7 @@
+- id: slopguard
+  name: slopguard
+  description: Catch AI-generated code slop, weakened tests, placeholder stubs, and risky staged diffs before commit.
+  entry: slopguard --staged
+  language: python
+  pass_filenames: false
+  always_run: true
